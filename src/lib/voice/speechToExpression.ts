@@ -23,9 +23,9 @@ function wordsToNumbers(text: string): string {
 
   for (const token of tokens) {
     if (token in WORD_NUMBERS) {
-      current = (current ?? 0) + WORD_NUMBERS[token];
+      current = (current ?? 0) + (WORD_NUMBERS[token] ?? 0);
     } else if (token in SCALES) {
-      const scale = SCALES[token];
+      const scale = SCALES[token] ?? 1;
       if (scale === 100) current = (current ?? 1) * 100;
       else {
         total += (current ?? 1) * scale;
