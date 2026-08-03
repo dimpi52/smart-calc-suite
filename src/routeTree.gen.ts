@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as ConverterRouteImport } from './routes/converter'
 import { Route as GraphRouteImport } from './routes/graph'
+import { Route as ProgrammerRouteImport } from './routes/programmer'
 import { Route as VoiceRouteImport } from './routes/voice'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const GraphRoute = GraphRouteImport.update({
   path: '/graph',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProgrammerRoute = ProgrammerRouteImport.update({
+  id: '/programmer',
+  path: '/programmer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VoiceRoute = VoiceRouteImport.update({
   id: '/voice',
   path: '/voice',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/calculator': typeof CalculatorRoute
   '/converter': typeof ConverterRoute
   '/graph': typeof GraphRoute
+  '/programmer': typeof ProgrammerRoute
   '/voice': typeof VoiceRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/calculator': typeof CalculatorRoute
   '/converter': typeof ConverterRoute
   '/graph': typeof GraphRoute
+  '/programmer': typeof ProgrammerRoute
   '/voice': typeof VoiceRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,23 @@ export interface FileRoutesById {
   '/calculator': typeof CalculatorRoute
   '/converter': typeof ConverterRoute
   '/graph': typeof GraphRoute
+  '/programmer': typeof ProgrammerRoute
   '/voice': typeof VoiceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/calculator' | '/converter' | '/graph' | '/voice'
+  fullPaths:
+    '/' | '/calculator' | '/converter' | '/graph' | '/programmer' | '/voice'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/calculator' | '/converter' | '/graph' | '/voice'
-  id: '__root__' | '/' | '/calculator' | '/converter' | '/graph' | '/voice'
+  to: '/' | '/calculator' | '/converter' | '/graph' | '/programmer' | '/voice'
+  id:
+    | '__root__'
+    | '/'
+    | '/calculator'
+    | '/converter'
+    | '/graph'
+    | '/programmer'
+    | '/voice'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +93,7 @@ export interface RootRouteChildren {
   CalculatorRoute: typeof CalculatorRoute
   ConverterRoute: typeof ConverterRoute
   GraphRoute: typeof GraphRoute
+  ProgrammerRoute: typeof ProgrammerRoute
   VoiceRoute: typeof VoiceRoute
 }
 
@@ -109,6 +127,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GraphRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/programmer': {
+      id: '/programmer'
+      path: '/programmer'
+      fullPath: '/programmer'
+      preLoaderRoute: typeof ProgrammerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/voice': {
       id: '/voice'
       path: '/voice'
@@ -124,6 +149,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalculatorRoute: CalculatorRoute,
   ConverterRoute: ConverterRoute,
   GraphRoute: GraphRoute,
+  ProgrammerRoute: ProgrammerRoute,
   VoiceRoute: VoiceRoute,
 }
 export const routeTree = rootRouteImport
