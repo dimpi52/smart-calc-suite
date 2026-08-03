@@ -32,6 +32,7 @@ function decomposeMultiply(a: number, b: number): Step[] {
   const digits = String(Math.abs(b)).split("");
   const sign = b < 0 ? -1 : 1;
   const steps: Step[] = [];
+  const values: number[] = [];
   let running = 0;
   digits.forEach((d, idx) => {
     const place = Math.pow(10, digits.length - 1 - idx);
@@ -39,6 +40,7 @@ function decomposeMultiply(a: number, b: number): Step[] {
     if (part === 0) return;
     const value = a * part * sign;
     running += value;
+    values.push(value);
     steps.push({
       title: `${formatNumber(a)} × ${formatNumber(part * sign)}`,
       detail: `= ${formatNumber(value)}`,
@@ -47,10 +49,7 @@ function decomposeMultiply(a: number, b: number): Step[] {
   if (steps.length > 1) {
     steps.push({
       title: "Add the partial products",
-      detail: `${steps
-        .slice(0, -0 || steps.length)
-        .map((s) => s.detail.replace("= ", ""))
-        .join(" + ")} = ${formatNumber(running)}`,
+      detail: `${values.map((v) => formatNumber(v)).join(" + ")} = ${formatNumber(running)}`,
     });
   }
   return steps;
