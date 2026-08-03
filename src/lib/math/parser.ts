@@ -286,10 +286,10 @@ export function compute(expression: string, mode: AngleMode = "deg"): number {
 /** Evaluate a single-variable function for graphing: f(x). */
 export function makeFunction(expr: string, mode: AngleMode = "rad"): (x: number) => number {
   const src = normalize(expr).replace(/^y=/, "");
-  const cached = parse(src.replace(/x/g, "(1)")); // validate shape early
-  void cached;
+  const XVAR = /(?<![a-z])x(?![a-z])/g;
+  parse(src.replace(XVAR, "(1)")); // validate shape early
   return (x: number) => {
-    const substituted = src.replace(/x/g, `(${x})`);
+    const substituted = src.replace(XVAR, `(${x})`);
     return evaluate(parse(substituted), mode);
   };
 }
