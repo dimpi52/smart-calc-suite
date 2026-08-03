@@ -32,7 +32,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     if (settings.theme === "dark" || settings.theme === "neon" || settings.theme === "terminal" || settings.theme === "glass") {
       root.classList.add("dark");
     }
-    root.dataset.theme = settings.theme;
+    root.dataset['theme'] = settings.theme;
     root.style.colorScheme = settings.theme === "light" ? "light" : "dark";
   }, [settings.theme]);
 
