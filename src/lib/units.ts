@@ -128,7 +128,7 @@ export const CATEGORIES: Category[] = [
       u("kw", "Kilowatt", 1000),
       u("mw", "Megawatt", 1e6),
       u("hp", "Horsepower", 745.7),
-их    ],
+    ],
   },
   {
     id: "data",
