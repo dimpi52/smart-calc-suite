@@ -15,6 +15,7 @@ import { Route as ConverterRouteImport } from './routes/converter'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as ProgrammerRouteImport } from './routes/programmer'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as VoiceRouteImport } from './routes/voice'
 
@@ -48,6 +49,11 @@ const ProgrammerRoute = ProgrammerRouteImport.update({
   path: '/programmer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsRoute = ToolsRouteImport.update({
   id: '/tools',
   path: '/tools',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/graph': typeof GraphRoute
   '/history': typeof HistoryRoute
   '/programmer': typeof ProgrammerRoute
+  '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
   '/voice': typeof VoiceRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/graph': typeof GraphRoute
   '/history': typeof HistoryRoute
   '/programmer': typeof ProgrammerRoute
+  '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
   '/voice': typeof VoiceRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/graph': typeof GraphRoute
   '/history': typeof HistoryRoute
   '/programmer': typeof ProgrammerRoute
+  '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
   '/voice': typeof VoiceRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/history'
     | '/programmer'
+    | '/settings'
     | '/tools'
     | '/voice'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/history'
     | '/programmer'
+    | '/settings'
     | '/tools'
     | '/voice'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/history'
     | '/programmer'
+    | '/settings'
     | '/tools'
     | '/voice'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   GraphRoute: typeof GraphRoute
   HistoryRoute: typeof HistoryRoute
   ProgrammerRoute: typeof ProgrammerRoute
+  SettingsRoute: typeof SettingsRoute
   ToolsRoute: typeof ToolsRoute
   VoiceRoute: typeof VoiceRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgrammerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools': {
       id: '/tools'
       path: '/tools'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   GraphRoute: GraphRoute,
   HistoryRoute: HistoryRoute,
   ProgrammerRoute: ProgrammerRoute,
+  SettingsRoute: SettingsRoute,
   ToolsRoute: ToolsRoute,
   VoiceRoute: VoiceRoute,
 }
