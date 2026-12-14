@@ -10,7 +10,7 @@ async function waitForFonts() {
 }
 
 /** Exports a DOM node as a PNG download. */
-export async function exportPng(node: HTMLElement, filename = "calci-pro.png") {
+export async function exportPng(node: HTMLElement, filename = "calci-pro1.png") {
   await waitForFonts();
   const dataUrl = await toPng(node, { cacheBust: true, pixelRatio: PDF_PIXEL_RATIO, backgroundColor: "#0b0f14" });
   const link = document.createElement("a");

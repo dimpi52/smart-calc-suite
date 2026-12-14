@@ -9,7 +9,7 @@ const APP_SHELL = [
   "/history",
   "/settings",
   "/manifest.webmanifest",
-  "/calci-pro.jpeg",
+  "/calci-pro1.jpeg",
 ];
 
 self.addEventListener("install", (event) => {
