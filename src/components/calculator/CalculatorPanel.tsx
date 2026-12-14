@@ -104,7 +104,7 @@ export function CalculatorPanel({ calc }: { calc: Calc }) {
             placeholder="0"
             aria-label="Expression"
             inputMode="text"
-            className="numeric w-full bg-transparent text-right text-2xl font-semibold outline-none placeholder:text-muted-foreground sm:text-3xl"
+            className="numeric w-full bg-transparent text-right text-2xl font-bold outline-none placeholder:text-muted-foreground sm:text-3xl"
           />
           <p className="numeric mt-2 min-h-9 text-3xl font-bold text-primary sm:text-4xl" aria-live="polite">
             {calc.result || (calc.preview ? `= ${calc.preview}` : "")}

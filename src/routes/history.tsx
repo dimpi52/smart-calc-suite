@@ -76,7 +76,9 @@ function HistoryPage() {
                     <p className="numeric truncate text-xl font-semibold text-primary">= {entry.result}</p>
                     <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       <Badge variant="secondary" className="rounded-full">
-                        {entry.source}
+                        {entry.source === "keypad" || entry.source === "voice" || entry.source === "programmer" || entry.source === "tool"
+                          ? entry.source
+                          : "Calculation"}
                       </Badge>
                       {date.toLocaleDateString()} · {date.toLocaleTimeString()}
                     </p>

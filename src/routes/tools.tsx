@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { formatNumber } from "@/lib/math/parser";
 import { useHistory } from "@/context/HistoryContext";
+import { PnCSolver } from "@/components/calculator/PnCSolver";
 
 export const Route = createFileRoute("/tools")({
   head: () => ({
@@ -121,6 +122,7 @@ function ToolsPage() {
       <PageHeader title="Engineering Tools" description="Everyday and engineering formulas, ready to use." />
 
       <div className="grid gap-6 lg:grid-cols-2">
+        <PnCSolver />
         <ToolCard icon={Percent} title="Percentage">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">

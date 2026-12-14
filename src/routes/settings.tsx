@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { Check, RotateCcw, UserRound } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/card";
@@ -7,8 +7,12 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useSettings } from "@/context/SettingsContext";
+import { isValidName, normalizeName, useProfile } from "@/context/ProfileContext";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import type { ThemeId, VoiceLang } from "@/types";
 
 export const Route = createFileRoute("/settings")({
@@ -43,10 +47,38 @@ const LANGS: { id: VoiceLang; label: string }[] = [
 function SettingsPage() {
   const { settings, setTheme, setVoiceLang, toggleVoiceOutput, setSaveHistory, setHistoryLimit, setAngleMode } =
     useSettings();
+  const { profile, saveName, clearPersonalization } = useProfile();
+  const [name, setName] = useState(profile.name);
+  const [nameError, setNameError] = useState("");
+  useEffect(() => setName(profile.name), [profile.name]);
+  const saveProfile = () => {
+    if (!isValidName(name)) { setNameError("Use 2–30 characters."); return; }
+    saveName(name);
+    setName(normalizeName(name));
+    setNameError("");
+    toast.success("Profile saved");
+  };
 
   return (
     <div className="space-y-6">
       <PageHeader title="Settings" description="Everything is stored locally on this device." />
+
+      <Card className="glass-panel space-y-4 rounded-3xl p-5 sm:p-6">
+        <div className="flex items-center gap-2"><UserRound className="size-5 text-primary" /><h2 className="font-display text-lg font-bold">Profile</h2></div>
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+          <div className="space-y-2"><Label htmlFor="profile-name">Your name</Label><Input id="profile-name" value={name} onChange={(event) => { setName(event.target.value); setNameError(""); }} placeholder="Enter your name" maxLength={60} className="h-10 rounded-xl bg-secondary/40" aria-invalid={Boolean(nameError)} />{nameError ? <p className="text-xs font-medium text-destructive">{nameError}</p> : <p className="text-xs text-muted-foreground">Used in your dashboard welcome.</p>}</div>
+          <Button onClick={saveProfile}>Save changes</Button>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/70 bg-secondary/20 px-4 py-3">
+          <div>
+            <p className="text-sm font-medium">Clear Personalization</p>
+            <p className="text-xs text-muted-foreground">Show the first-launch welcome popup again after reload.</p>
+          </div>
+          <Button variant="outline" onClick={() => { clearPersonalization(); toast.success("Personalization cleared"); }}>
+            <RotateCcw className="size-4" /> Clear
+          </Button>
+        </div>
+      </Card>
 
       <Card className="glass-panel space-y-4 rounded-3xl p-5 sm:p-6">
         <h2 className="font-display text-lg font-semibold">Theme</h2>

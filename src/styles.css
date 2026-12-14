@@ -115,43 +115,43 @@
 /* ---------- Dark ---------- */
 .dark,
 [data-theme="dark"] {
-  --background: oklch(0.17 0.025 245);
+  --background: oklch(0.155 0.022 250);
   --foreground: oklch(0.96 0.008 220);
-  --surface: oklch(0.22 0.028 245);
+  --surface: oklch(0.205 0.026 248);
   --surface-foreground: oklch(0.96 0.008 220);
-  --card: oklch(0.22 0.028 245);
+  --card: oklch(0.195 0.024 248);
   --card-foreground: oklch(0.96 0.008 220);
-  --popover: oklch(0.22 0.028 245);
+  --popover: oklch(0.22 0.028 248);
   --popover-foreground: oklch(0.96 0.008 220);
-  --primary: oklch(0.78 0.13 190);
-  --primary-foreground: oklch(0.18 0.03 245);
-  --brand: oklch(0.78 0.13 190);
-  --brand-foreground: oklch(0.17 0.03 245);
-  --brand-soft: oklch(0.3 0.05 200);
-  --secondary: oklch(0.27 0.03 245);
+  --primary: oklch(0.79 0.13 190);
+  --primary-foreground: oklch(0.16 0.025 250);
+  --brand: oklch(0.79 0.13 190);
+  --brand-foreground: oklch(0.16 0.025 250);
+  --brand-soft: oklch(0.28 0.045 205);
+  --secondary: oklch(0.245 0.027 248);
   --secondary-foreground: oklch(0.95 0.01 220);
-  --muted: oklch(0.27 0.03 245);
-  --muted-foreground: oklch(0.72 0.02 225);
-  --accent: oklch(0.31 0.045 205);
+  --muted: oklch(0.245 0.027 248);
+  --muted-foreground: oklch(0.73 0.02 225);
+  --accent: oklch(0.29 0.04 205);
   --accent-foreground: oklch(0.96 0.01 220);
   --destructive: oklch(0.66 0.19 22);
   --destructive-foreground: oklch(0.98 0.01 22);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.78 0.13 190);
-  --chart-1: oklch(0.78 0.13 190);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.79 0.13 190);
+  --chart-1: oklch(0.79 0.13 190);
   --chart-2: oklch(0.78 0.15 150);
   --chart-3: oklch(0.82 0.15 80);
   --chart-4: oklch(0.7 0.17 25);
   --chart-5: oklch(0.7 0.14 275);
-  --sidebar: oklch(0.2 0.026 245);
+  --sidebar: oklch(0.17 0.023 250);
   --sidebar-foreground: oklch(0.95 0.01 220);
-  --sidebar-primary: oklch(0.78 0.13 190);
-  --sidebar-primary-foreground: oklch(0.18 0.03 245);
-  --sidebar-accent: oklch(0.28 0.035 210);
+  --sidebar-primary: oklch(0.79 0.13 190);
+  --sidebar-primary-foreground: oklch(0.16 0.025 250);
+  --sidebar-accent: oklch(0.25 0.035 210);
   --sidebar-accent-foreground: oklch(0.96 0.01 220);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.78 0.13 190);
+  --sidebar-ring: oklch(0.79 0.13 190);
   --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.4), 0 16px 40px -18px oklch(0 0 0 / 0.7);
 }
 
@@ -240,6 +240,15 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    min-width: 320px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1,
@@ -248,7 +257,11 @@
   h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+    font-weight: 700;
   }
+
+  h1 { font-weight: 800; }
+  h2, h3 { font-weight: 700; }
 
   :focus-visible {
     outline: 2px solid var(--color-ring);
@@ -264,19 +277,19 @@
     content: "";
     position: fixed;
     inset: -20% -10% auto -10%;
-    height: 60vh;
+    height: 56vh;
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(45% 55% at 20% 20%, color-mix(in oklab, var(--brand) 26%, transparent), transparent 70%),
-      radial-gradient(40% 50% at 85% 5%, color-mix(in oklab, var(--accent) 40%, transparent), transparent 70%);
-    filter: blur(20px);
+      radial-gradient(45% 55% at 20% 20%, color-mix(in oklab, var(--brand) 16%, transparent), transparent 72%),
+      radial-gradient(40% 50% at 85% 5%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 72%);
+    filter: blur(28px);
   }
 }
 
 @utility glass-panel {
   background: var(--glass-bg, color-mix(in oklab, var(--surface) 88%, transparent));
-  backdrop-filter: blur(var(--glass-blur, 10px)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur, 8px)) saturate(125%);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
 }
@@ -293,6 +306,85 @@
   }
 }
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  input,
+  textarea,
+  select,
+  [role="combobox"] {
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  [data-sidebar="menu-button"] {
+    min-height: 2.65rem;
+    border-radius: 0.75rem;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  [data-sidebar="menu-button"]:hover {
+    transform: translateX(2px);
+  }
+
+  [data-sidebar="menu-button"][data-active="true"] {
+    box-shadow: inset 2px 0 0 var(--color-sidebar-primary);
+  }
+}
+
+.app-topbar {
+  background: color-mix(in oklab, var(--background) 86%, transparent);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+
+.page-enter {
+  animation: page-enter 220ms ease-out both;
+}
+
+.section-kicker {
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.dashboard-welcome {
+  background:
+    radial-gradient(80% 120% at 100% 0%, color-mix(in oklab, var(--brand) 9%, transparent), transparent 65%),
+    color-mix(in oklab, var(--surface) 92%, transparent);
+}
+
+.module-card,
+.stat-card,
+.history-card {
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.module-card:focus-within {
+  border-color: color-mix(in oklab, var(--brand) 55%, var(--color-border));
+}
+
+.empty-state {
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-enter { animation: none; }
+  .module-card,
+  .stat-card,
+  .history-card,
+  [data-sidebar="menu-button"] { transition: none; }
+}
+
 @utility brand-gradient-text {
   background: var(--gradient-brand, linear-gradient(135deg, var(--brand), var(--accent)));
   background-clip: text;
@@ -303,3 +395,178 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+
+/* Decorative math workspace layer. It is deliberately fixed and inert so it
+   cannot affect layout, scrolling, or any interactive control. */
+.math-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  color: var(--brand);
+}
+
+.math-background__symbol {
+  position: absolute;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.15;
+  letter-spacing: -0.025em;
+  transform: rotate(var(--math-rotate, 0deg));
+}
+
+.math-background__symbol--1 { top: 8%; left: 8%; --math-rotate: -12deg; font-size: 1.1rem; }
+.math-background__symbol--2 { top: 18%; left: 30%; --math-rotate: 8deg; font-size: 1.7rem; }
+.math-background__symbol--3 { top: 10%; left: 66%; --math-rotate: -8deg; font-size: 1.15rem; }
+.math-background__symbol--4 { top: 27%; left: 91%; --math-rotate: 16deg; font-size: 1.45rem; }
+.math-background__symbol--5 { top: 76%; left: 14%; --math-rotate: -7deg; font-size: 1rem; }
+.math-background__symbol--6 { top: 62%; left: 48%; --math-rotate: 12deg; font-size: 1.8rem; }
+.math-background__symbol--7 { top: 88%; left: 73%; --math-rotate: -14deg; font-size: 1.5rem; }
+.math-background__symbol--8 { top: 44%; left: 7%; --math-rotate: 5deg; font-size: 1.5rem; }
+.math-background__symbol--9 { top: 34%; left: 57%; --math-rotate: -9deg; font-size: 1.4rem; }
+.math-background__symbol--10 { top: 81%; left: 38%; --math-rotate: 10deg; font-size: 1.2rem; }
+.math-background__symbol--11 { top: 56%; left: 88%; --math-rotate: -11deg; font-size: 1.7rem; }
+.math-background__symbol--12 { top: 6%; left: 48%; --math-rotate: 15deg; font-size: 1.05rem; }
+.math-background__symbol--13 { top: 72%; left: 94%; --math-rotate: -6deg; font-size: 1.3rem; }
+.math-background__symbol--14 { top: 42%; left: 38%; --math-rotate: 6deg; font-size: 1.3rem; }
+.math-background__symbol--15 { top: 92%; left: 5%; --math-rotate: -10deg; font-size: 1.1rem; }
+.math-background__symbol--16 { top: 15%; left: 79%; --math-rotate: 9deg; font-weight: 600; }
+.math-background__symbol--17 { top: 69%; left: 27%; --math-rotate: -14deg; font-weight: 600; }
+.math-background__symbol--18 { top: 51%; left: 68%; --math-rotate: 7deg; font-weight: 600; }
+.math-background__symbol--19 { top: 23%; left: 15%; --math-rotate: -5deg; font-weight: 600; }
+.math-background__symbol--20 { top: 94%; left: 55%; --math-rotate: 12deg; font-weight: 600; }
+.math-background__symbol--21 { top: 39%; left: 97%; --math-rotate: -8deg; font-weight: 600; }
+.math-background__symbol--22 { top: 61%; left: 18%; --math-rotate: 6deg; font-weight: 600; }
+.math-background__symbol--23 { top: 3%; left: 93%; --math-rotate: -12deg; font-weight: 600; }
+.math-background__symbol--24 { top: 29%; left: 40%; --math-rotate: 4deg; font-size: 1.05rem; }
+.math-background__symbol--25 { top: 79%; left: 62%; --math-rotate: -6deg; font-size: 1.1rem; }
+.math-background__symbol--26 { top: 47%; left: 24%; --math-rotate: 11deg; font-size: 1.2rem; }
+.math-background__symbol--27 { top: 18%; left: 55%; --math-rotate: -9deg; font-size: 1rem; }
+.math-background__symbol--28 { top: 87%; left: 86%; --math-rotate: 8deg; font-size: 1rem; }
+.math-background__symbol--29 { top: 66%; left: 78%; --math-rotate: -10deg; font-size: 1.05rem; }
+
+/* A clear three-level hierarchy: equations first, notation second, operators last. */
+.math-background__symbol--1, .math-background__symbol--2, .math-background__symbol--3, .math-background__symbol--4, .math-background__symbol--5,
+.math-background__symbol--6, .math-background__symbol--7, .math-background__symbol--8, .math-background__symbol--9, .math-background__symbol--10,
+.math-background__symbol--11, .math-background__symbol--12, .math-background__symbol--13, .math-background__symbol--14, .math-background__symbol--15,
+.math-background__symbol--16, .math-background__symbol--17, .math-background__symbol--18, .math-background__symbol--19, .math-background__symbol--20,
+.math-background__symbol--21, .math-background__symbol--22, .math-background__symbol--23, .math-background__symbol--24, .math-background__symbol--25 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 700;
+  opacity: 0.14;
+}
+
+.math-background__symbol--26, .math-background__symbol--27, .math-background__symbol--28, .math-background__symbol--29, .math-background__symbol--30,
+.math-background__symbol--31, .math-background__symbol--32, .math-background__symbol--33, .math-background__symbol--34, .math-background__symbol--35,
+.math-background__symbol--36, .math-background__symbol--37, .math-background__symbol--38, .math-background__symbol--39, .math-background__symbol--40,
+.math-background__symbol--41, .math-background__symbol--42, .math-background__symbol--43, .math-background__symbol--44, .math-background__symbol--45,
+.math-background__symbol--46, .math-background__symbol--47, .math-background__symbol--48, .math-background__symbol--49, .math-background__symbol--50 {
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  font-weight: 600;
+  opacity: 0.16;
+}
+
+.math-background__symbol--51, .math-background__symbol--52, .math-background__symbol--53, .math-background__symbol--54, .math-background__symbol--55,
+.math-background__symbol--56, .math-background__symbol--57, .math-background__symbol--58, .math-background__symbol--59, .math-background__symbol--60,
+.math-background__symbol--61, .math-background__symbol--62, .math-background__symbol--63, .math-background__symbol--64, .math-background__symbol--65, .math-background__symbol--66 {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  opacity: 0.12;
+}
+
+.math-background__symbol--30 { top: 31%; left: 4%; --math-rotate: 10deg; }
+.math-background__symbol--31 { top: 74%; left: 43%; --math-rotate: -7deg; }
+.math-background__symbol--32 { top: 11%; left: 38%; --math-rotate: 8deg; }
+.math-background__symbol--33 { top: 57%; left: 58%; --math-rotate: -12deg; }
+.math-background__symbol--34 { top: 91%; left: 17%; --math-rotate: 5deg; }
+.math-background__symbol--35 { top: 25%; left: 87%; --math-rotate: -9deg; }
+.math-background__symbol--36 { top: 46%; left: 31%; --math-rotate: 11deg; }
+.math-background__symbol--37 { top: 6%; left: 71%; --math-rotate: -5deg; }
+.math-background__symbol--38 { top: 83%; left: 67%; --math-rotate: 9deg; }
+.math-background__symbol--39 { top: 36%; left: 75%; --math-rotate: -8deg; }
+.math-background__symbol--40 { top: 64%; left: 9%; --math-rotate: 7deg; }
+.math-background__symbol--41 { top: 16%; left: 22%; --math-rotate: -11deg; }
+.math-background__symbol--42 { top: 98%; left: 47%; --math-rotate: 5deg; }
+.math-background__symbol--43 { top: 54%; left: 96%; --math-rotate: -9deg; }
+.math-background__symbol--44 { top: 20%; left: 62%; --math-rotate: 10deg; }
+.math-background__symbol--45 { top: 77%; left: 81%; --math-rotate: -6deg; }
+.math-background__symbol--46 { top: 41%; left: 17%; --math-rotate: 8deg; }
+.math-background__symbol--47 { top: 89%; left: 30%; --math-rotate: -10deg; }
+.math-background__symbol--48 { top: 13%; left: 97%; --math-rotate: 6deg; }
+.math-background__symbol--49 { top: 58%; left: 42%; --math-rotate: -7deg; }
+.math-background__symbol--50 { top: 32%; left: 52%; --math-rotate: 9deg; }
+.math-background__symbol--51 { top: 4%; left: 27%; --math-rotate: -5deg; }
+.math-background__symbol--52 { top: 69%; left: 71%; --math-rotate: 6deg; }
+.math-background__symbol--53 { top: 48%; left: 13%; --math-rotate: -8deg; }
+.math-background__symbol--54 { top: 93%; left: 90%; --math-rotate: 7deg; }
+.math-background__symbol--55 { top: 22%; left: 47%; --math-rotate: -6deg; }
+.math-background__symbol--56 { top: 61%; left: 35%; --math-rotate: 9deg; }
+.math-background__symbol--57 { top: 38%; left: 84%; --math-rotate: -7deg; }
+.math-background__symbol--58 { top: 80%; left: 52%; --math-rotate: 5deg; }
+.math-background__symbol--59 { top: 9%; left: 58%; --math-rotate: -9deg; }
+.math-background__symbol--60 { top: 53%; left: 72%; --math-rotate: 8deg; }
+.math-background__symbol--61 { top: 96%; left: 10%; --math-rotate: -5deg; }
+.math-background__symbol--62 { top: 28%; left: 36%; --math-rotate: 7deg; }
+.math-background__symbol--63 { top: 72%; left: 92%; --math-rotate: -8deg; }
+.math-background__symbol--64 { top: 44%; left: 49%; --math-rotate: 6deg; }
+.math-background__symbol--65 { top: 17%; left: 73%; --math-rotate: -7deg; }
+.math-background__symbol--66 { top: 86%; left: 24%; --math-rotate: 5deg; }
+
+.math-background__symbol--6 { animation: math-float 18s ease-in-out infinite; }
+.math-background__symbol--11 { animation: math-pulse 14s ease-in-out infinite; }
+.math-background__symbol--18 { animation: math-turn 36s linear infinite; }
+
+@keyframes math-float {
+  50% { transform: translateY(-9px) rotate(var(--math-rotate)); }
+}
+
+@keyframes math-pulse {
+  50% { opacity: 0.035; }
+}
+
+@keyframes math-turn {
+  50% { transform: rotate(calc(var(--math-rotate) + 5deg)); }
+}
+
+@media (max-width: 640px) {
+  .math-background__symbol { opacity: 0.1; }
+  .math-background__symbol:nth-child(2n),
+  .math-background__symbol:nth-child(3n) { display: none; }
+  .math-background__symbol--1,
+  .math-background__symbol--6,
+  .math-background__symbol--13,
+  .math-background__symbol--19 { display: block; font-size: clamp(1.6rem, 7vw, 2.25rem); }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .math-background__symbol:nth-child(4n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .math-background__symbol { animation: none; }
+}
+
+/* Applied only during capture. It maps the UI hierarchy to real, heavier
+   font faces so exported reports remain sharp and readable when printed. */
+.pdf-export {
+  font-size: 1.02em;
+  font-weight: 500;
+  line-height: 1.5;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: auto;
+}
+
+.pdf-export h1 { font-weight: 800 !important; }
+.pdf-export h2,
+.pdf-export h3,
+.pdf-export h4,
+.pdf-export .font-bold,
+.pdf-export .font-semibold { font-weight: 700 !important; }
+.pdf-export label,
+.pdf-export .font-medium { font-weight: 600 !important; }
+.pdf-export .numeric { font-weight: 700 !important; }

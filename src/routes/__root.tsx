@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -13,7 +14,10 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SettingsProvider } from "@/context/SettingsContext";
 import { HistoryProvider } from "@/context/HistoryContext";
+import { ProfileProvider } from "@/context/ProfileContext";
+import { OnboardingDialog } from "@/components/profile/OnboardingDialog";
 import { AppSidebar } from "@/components/layout/AppSidebar";
+import { MathBackground } from "@/components/layout/MathBackground";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -101,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
       },
     ],
   }),
@@ -113,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" data-theme="dark">
       <head>
         <HeadContent />
       </head>
@@ -127,30 +131,36 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
       <SettingsProvider>
-        <HistoryProvider>
+        <ProfileProvider>
+          <HistoryProvider>
           <SidebarProvider>
             <div className="app-aurora flex min-h-dvh w-full">
+              <MathBackground />
               <AppSidebar />
               <div className="flex min-w-0 flex-1 flex-col">
-                <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border/60 bg-background/70 px-3 backdrop-blur-xl">
+                <header className="app-topbar sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border/60 px-3 sm:px-5">
                   <SidebarTrigger aria-label="Toggle navigation" />
                   <span className="truncate font-display text-sm font-semibold tracking-tight">
                     Calci <span className="brand-gradient-text">Pro</span>
                   </span>
                 </header>
-                <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
-                  {/* Required: nested routes render here. */}
-                  <Outlet />
+                <main className="mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-8 xl:px-8">
+                  <div key={pathname} className="page-enter min-w-0">
+                    <Outlet />
+                  </div>
                 </main>
               </div>
             </div>
           </SidebarProvider>
           <Toaster richColors position="top-center" />
-        </HistoryProvider>
+          <OnboardingDialog />
+          </HistoryProvider>
+        </ProfileProvider>
       </SettingsProvider>
     </QueryClientProvider>
   );

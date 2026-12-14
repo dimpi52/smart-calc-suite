@@ -14,6 +14,7 @@ import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as ConverterRouteImport } from './routes/converter'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as MistakeDetectiveRouteImport } from './routes/mistake-detective'
 import { Route as ProgrammerRouteImport } from './routes/programmer'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ToolsRouteImport } from './routes/tools'
@@ -44,6 +45,11 @@ const HistoryRoute = HistoryRouteImport.update({
   path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MistakeDetectiveRoute = MistakeDetectiveRouteImport.update({
+  id: '/mistake-detective',
+  path: '/mistake-detective',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgrammerRoute = ProgrammerRouteImport.update({
   id: '/programmer',
   path: '/programmer',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/converter': typeof ConverterRoute
   '/graph': typeof GraphRoute
   '/history': typeof HistoryRoute
+  '/mistake-detective': typeof MistakeDetectiveRoute
   '/programmer': typeof ProgrammerRoute
   '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/converter': typeof ConverterRoute
   '/graph': typeof GraphRoute
   '/history': typeof HistoryRoute
+  '/mistake-detective': typeof MistakeDetectiveRoute
   '/programmer': typeof ProgrammerRoute
   '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/converter': typeof ConverterRoute
   '/graph': typeof GraphRoute
   '/history': typeof HistoryRoute
+  '/mistake-detective': typeof MistakeDetectiveRoute
   '/programmer': typeof ProgrammerRoute
   '/settings': typeof SettingsRoute
   '/tools': typeof ToolsRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/converter'
     | '/graph'
     | '/history'
+    | '/mistake-detective'
     | '/programmer'
     | '/settings'
     | '/tools'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/converter'
     | '/graph'
     | '/history'
+    | '/mistake-detective'
     | '/programmer'
     | '/settings'
     | '/tools'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/converter'
     | '/graph'
     | '/history'
+    | '/mistake-detective'
     | '/programmer'
     | '/settings'
     | '/tools'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   ConverterRoute: typeof ConverterRoute
   GraphRoute: typeof GraphRoute
   HistoryRoute: typeof HistoryRoute
+  MistakeDetectiveRoute: typeof MistakeDetectiveRoute
   ProgrammerRoute: typeof ProgrammerRoute
   SettingsRoute: typeof SettingsRoute
   ToolsRoute: typeof ToolsRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mistake-detective': {
+      id: '/mistake-detective'
+      path: '/mistake-detective'
+      fullPath: '/mistake-detective'
+      preLoaderRoute: typeof MistakeDetectiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/programmer': {
       id: '/programmer'
       path: '/programmer'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConverterRoute: ConverterRoute,
   GraphRoute: GraphRoute,
   HistoryRoute: HistoryRoute,
+  MistakeDetectiveRoute: MistakeDetectiveRoute,
   ProgrammerRoute: ProgrammerRoute,
   SettingsRoute: SettingsRoute,
   ToolsRoute: ToolsRoute,
@@ -229,3 +250,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Binary,
   Calculator,
+  ClipboardCheck,
   History,
   LayoutDashboard,
   LineChart,
@@ -22,6 +23,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 
 const NAV = [
@@ -30,6 +32,7 @@ const NAV = [
   { title: "Voice Calculator", url: "/voice", icon: Mic },
   { title: "Graph Plotter", url: "/graph", icon: LineChart },
   { title: "Engineering Tools", url: "/tools", icon: Wrench },
+  { title: "Mistake Detective", url: "/mistake-detective", icon: ClipboardCheck },
   { title: "Unit Converter", url: "/converter", icon: Ruler },
   { title: "Programmer Mode", url: "/programmer", icon: Binary },
   { title: "History", url: "/history", icon: History },
@@ -38,6 +41,7 @@ const NAV = [
 
 export function AppSidebar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { setOpenMobile } = useSidebar();
 
   return (
     <Sidebar collapsible="icon">
@@ -61,7 +65,7 @@ export function AppSidebar() {
               {NAV.map((item) => (
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild isActive={pathname === item.url} tooltip={item.title}>
-                    <Link to={item.url}>
+                    <Link to={item.url} onClick={() => setOpenMobile(false)}>
                       <item.icon aria-hidden="true" />
                       <span>{item.title}</span>
                     </Link>
