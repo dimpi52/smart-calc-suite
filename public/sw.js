@@ -1,73 +1,85 @@
-const CACHE_NAME = "calci-pro-v1";
-const APP_SHELL = [
-  "/",
-  "/calculator",
-  "/programmer",
-  "/converter",
-  "/graph",
-  "/tools",
-  "/history",
-  "/settings",
-  "/manifest.webmanifest",
-  "/calci-pro1.jpeg",
-];
+
+const CACHE_NAME = "calci-pro-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      await Promise.all(
-        APP_SHELL.map(async (url) => {
-          try {
-            const response = await fetch(url, { cache: "reload" });
-            if (response.ok) await cache.put(url, response);
-          } catch {
-            // Keep install alive when an optional route cannot be cached.
-          }
-        }),
-      );
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+
+      await cache.addAll([
+        "/",
+        "/manifest.webmanifest",
+        "/calci-pro1.jpeg",
+      ]);
+
       await self.skipWaiting();
-    }),
+    })()
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then(async (keys) => {
-      await Promise.all(keys.filter((key) => key.startsWith("calci-pro-") && key !== CACHE_NAME).map((key) => caches.delete(key)));
+    (async () => {
+      const keys = await caches.keys();
+
+      await Promise.all(
+        keys
+          .filter((key) => key.startsWith("calci-pro-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      );
+
       await self.clients.claim();
-    }),
+    })()
   );
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  const url = new URL(request.url);
+
   if (request.method !== "GET") return;
-  const cacheableAsset = ["script", "style", "font", "image"].includes(request.destination);
-  if (url.origin !== self.location.origin && !cacheableAsset) return;
+
+  const url = new URL(request.url);
+
+  if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) void caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) =>
+              cache.put("/", copy)
+            );
+          }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match(url.pathname)) || (await caches.match("/")),
-      ),
+        .catch(async () => {
+          return (
+            (await caches.match(request)) ||
+            (await caches.match("/"))
+          );
+        })
     );
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then(async (cached) => {
-      if (cached) return cached;
-      const response = await fetch(request);
-      if ((response.ok || response.type === "opaque") && cacheableAsset) {
-        const copy = response.clone();
-        void caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-      }
-      return response;
-    }),
-  );
+  if (["script", "style", "font", "image"].includes(request.destination)) {
+    event.respondWith(
+      caches.match(request).then(async (cached) => {
+        if (cached) return cached;
+
+        const response = await fetch(request);
+
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) =>
+            cache.put(request, copy)
+          );
+        }
+
+        return response;
+      })
+    );
+  }
 });
