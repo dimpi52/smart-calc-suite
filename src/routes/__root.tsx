@@ -8,7 +8,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#0b1020" },
       { title: "Calci Pro — Smart Scientific Calculator" },
       {
         name: "description",
@@ -101,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/calci-pro.jpeg", type: "image/jpeg" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -113,6 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
+  
 });
 
 function RootShell({ children }: { children: ReactNode }) {
@@ -148,6 +151,7 @@ function RootComponent() {
                   <span className="truncate font-display text-sm font-semibold tracking-tight">
                     Calci <span className="brand-gradient-text">Pro</span>
                   </span>
+                  <PwaControls />
                 </header>
                 <main className="mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-8 xl:px-8">
                   <div key={pathname} className="page-enter min-w-0">
@@ -163,5 +167,53 @@ function RootComponent() {
         </ProfileProvider>
       </SettingsProvider>
     </QueryClientProvider>
+  );
+}
+
+function PwaControls() {
+  const [online, setOnline] = useState(true);
+  const [installPrompt, setInstallPrompt] = useState<Event | null>(null);
+
+  useEffect(() => {
+    setOnline(navigator.onLine);
+    const update = () => setOnline(navigator.onLine);
+    const captureInstall = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    window.addEventListener("beforeinstallprompt", captureInstall);
+    if ("serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/sw.js").catch((error) => {
+        console.error("Service worker registration failed", error);
+      });
+    }
+    return () => {
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
+      window.removeEventListener("beforeinstallprompt", captureInstall);
+    };
+  }, []);
+
+  const install = async () => {
+    const prompt = installPrompt as (Event & { prompt?: () => Promise<void> }) | null;
+    if (!prompt?.prompt) return;
+    await prompt.prompt();
+    setInstallPrompt(null);
+  };
+
+  return (
+    <div className="ml-auto flex items-center gap-3 text-xs text-muted-foreground" aria-live="polite">
+      <span className="flex items-center gap-1.5">
+        <span className={`h-2 w-2 rounded-full ${online ? "bg-emerald-500" : "bg-amber-500"}`} />
+        {online ? "Online" : "Offline"}
+      </span>
+      {installPrompt && (
+        <button className="rounded-md border border-border px-2.5 py-1.5 font-medium text-foreground hover:bg-accent" onClick={install}>
+          Install app
+        </button>
+      )}
+    </div>
   );
 }
